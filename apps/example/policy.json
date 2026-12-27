@@ -1,6 +1,6 @@
 {
   "slug": "example",
-  "published": true,
+  "published": false,
   "appName": {
     "ja": "サンプルアプリ",
     "en": "Sample App"

@@ -445,6 +445,30 @@ function renderAppPage(policy) {
   });
 }
 
+function renderUnpublishedPage() {
+  return pageShell({
+    lang: "ja",
+    title: "ページが見つかりません",
+    description: "指定されたプライバシーポリシーは見つかりませんでした。",
+    cssHref: "../../css/styles.css",
+    jsHref: "../../js/policy.js",
+    homeHref: "../../",
+    body: `<main class="paper wrap" id="content">
+      <div data-lang-block="ja">
+        <h1>ページが見つかりません</h1>
+        <p>指定されたプライバシーポリシーは見つかりませんでした。<a href="../../">一覧へ戻る</a></p>
+      </div>
+      <div data-lang-block="en" hidden>
+        <h1>Page not found</h1>
+        <p>The requested privacy policy could not be found. <a href="../../">Back to the list</a></p>
+      </div>
+    </main>`,
+  }).replace(
+    '<meta name="robots" content="index,follow" />',
+    '<meta name="robots" content="noindex,nofollow" />'
+  );
+}
+
 function renderNotFound() {
   return pageShell({
     lang: "ja",
@@ -494,10 +518,14 @@ async function main() {
   for (const app of apps) {
     const dir = path.join(appsDir, app.slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, "index.html"), renderAppPage(app));
+    await writeFile(
+      path.join(dir, "index.html"),
+      app.published ? renderAppPage(app) : renderUnpublishedPage()
+    );
   }
 
-  console.log(`Generated ${apps.length} app page(s).`);
+  const publishedCount = apps.filter((app) => app.published).length;
+  console.log(`Generated ${publishedCount} published app page(s).`);
 }
 
 main().catch((error) => {
