@@ -1,0 +1,99 @@
+{
+  "slug": "your-app-slug",
+  "published": false,
+  "appName": {
+    "ja": "【アプリ名】",
+    "en": "[App Name]"
+  },
+  "developerName": {
+    "ja": "【開発者名または事業者名】",
+    "en": "[Developer or Company Name]"
+  },
+  "contactEmail": "privacy@example.com",
+  "contactUrl": "",
+  "effectiveDate": "2026-12-27",
+  "lastUpdated": "2026-12-27",
+  "collectsPersonalData": false,
+  "summary": {
+    "ja": "本アプリは、利用者の個人情報を開発者のサーバーへ送信しません。アプリの動作に必要なデータは、原則として端末内にのみ保存されます。",
+    "en": "This app does not send personal information to the developer's servers. Data needed for the app to function is stored on the device only, as a general rule."
+  },
+  "dataItems": [
+    {
+      "name": {
+        "ja": "アプリ内で作成したデータ",
+        "en": "Data created in the app"
+      },
+      "how": {
+        "ja": "利用者がアプリ内で入力または作成したときに、端末内へ保存します。",
+        "en": "Stored on the device when the user enters or creates it in the app."
+      },
+      "purpose": {
+        "ja": "アプリの機能を提供するため。",
+        "en": "To provide the app's features."
+      },
+      "linkedToUser": false,
+      "storedOnServer": false
+    }
+  ],
+  "devicePermissions": [
+    {
+      "name": {
+        "ja": "（使用する場合）写真 / カメラ / 位置情報 / 通知 など",
+        "en": "(If used) Photos / Camera / Location / Notifications, etc."
+      },
+      "purpose": {
+        "ja": "【その権限を使う理由を具体的に書く。使わない権限は削除する】",
+        "en": "[Describe why this permission is needed. Delete unused permissions.]"
+      }
+    }
+  ],
+  "thirdParties": [
+    {
+      "name": "Apple",
+      "purpose": {
+        "ja": "App Storeでの配信、アプリのダウンロード、クラッシュレポートなど、Appleが提供するサービスの範囲で情報が取り扱われることがあります。",
+        "en": "Information may be processed by Apple in connection with App Store distribution, downloads, crash reports, and related Apple services."
+      },
+      "privacyUrl": "https://www.apple.com/legal/privacy/"
+    }
+  ],
+  "retention": {
+    "ja": "端末内のデータは、利用者がアプリ内で削除するか、アプリを削除するまで保存されます。開発者がサーバー上で個人情報を保持することはありません。",
+    "en": "On-device data is kept until the user deletes it in the app or uninstalls the app. The developer does not retain personal information on a server."
+  },
+  "deletion": {
+    "ja": "端末内のデータは、アプリ内の削除操作、またはアプリのアンインストールにより削除できます。開発者への削除依頼が必要な場合は、下記の連絡先までご連絡ください。",
+    "en": "On-device data can be deleted in the app or by uninstalling the app. If you need the developer to delete information, contact us using the details below."
+  },
+  "consentWithdrawal": {
+    "ja": "端末の権限は、iOSの「設定」アプリからいつでも変更できます。権限をオフにしても、その権限を必要としない機能は引き続き利用できます。",
+    "en": "You can change device permissions at any time in the iOS Settings app. Features that do not require a permission remain available if you turn that permission off."
+  },
+  "hasAccounts": false,
+  "accountDeletion": {
+    "ja": "本アプリはアカウント登録を必要としません。",
+    "en": "This app does not require an account."
+  },
+  "usesTracking": false,
+  "trackingNote": {
+    "ja": "本アプリは、他社のアプリやWebサイトを横断して利用者をトラッキングしません。",
+    "en": "This app does not track users across other companies' apps or websites."
+  },
+  "children": {
+    "ja": "本アプリは、13歳未満の子どもから故意に個人情報を収集しません。",
+    "en": "This app does not knowingly collect personal information from children under 13."
+  },
+  "internationalTransfer": {
+    "ja": "開発者が利用者の個人情報を国外のサーバーへ送信することはありません。Appleなど第三者が情報を取り扱う場合、当該第三者のプライバシーポリシーが適用されます。",
+    "en": "The developer does not transfer personal information to servers outside the user's country. If a third party such as Apple processes information, that party's privacy policy applies."
+  },
+  "security": {
+    "ja": "端末内のデータは、iOSが提供する標準的な保護のもとで保存されます。開発者は、取得した情報がある場合、不正アクセス、漏えい、改ざんを防ぐために合理的な安全管理措置を講じます。",
+    "en": "On-device data is stored under the standard protections provided by iOS. If the developer receives any information, reasonable safeguards are used to prevent unauthorized access, leakage, or alteration."
+  },
+  "changes": {
+    "ja": "本ポリシーを変更する場合は、このページで改定日とともに公開します。重要な変更があるときは、必要に応じてアプリ内でもお知らせします。",
+    "en": "If this policy changes, the revised version will be posted on this page with the updated date. Material changes may also be announced in the app when appropriate."
+  }
+}

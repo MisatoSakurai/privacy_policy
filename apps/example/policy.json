@@ -1,0 +1,99 @@
+{
+  "slug": "example",
+  "published": true,
+  "appName": {
+    "ja": "サンプルアプリ",
+    "en": "Sample App"
+  },
+  "developerName": {
+    "ja": "サンプル開発者",
+    "en": "Sample Developer"
+  },
+  "contactEmail": "privacy@example.com",
+  "contactUrl": "",
+  "effectiveDate": "2026-12-27",
+  "lastUpdated": "2026-12-27",
+  "collectsPersonalData": false,
+  "summary": {
+    "ja": "サンプルアプリは、個人情報を開発者のサーバーへ送信しません。メモなどのアプリデータは端末内にのみ保存されます。",
+    "en": "Sample App does not send personal information to the developer's servers. App data such as notes is stored on the device only."
+  },
+  "dataItems": [
+    {
+      "name": {
+        "ja": "アプリ内で作成したメモや設定",
+        "en": "Notes and settings created in the app"
+      },
+      "how": {
+        "ja": "利用者がアプリ内で入力したときに、端末内へ保存します。",
+        "en": "Stored on the device when the user enters them in the app."
+      },
+      "purpose": {
+        "ja": "メモの保存、表示、編集など、アプリの基本機能を提供するため。",
+        "en": "To provide core features such as saving, displaying, and editing notes."
+      },
+      "linkedToUser": false,
+      "storedOnServer": false
+    }
+  ],
+  "devicePermissions": [
+    {
+      "name": {
+        "ja": "通知",
+        "en": "Notifications"
+      },
+      "purpose": {
+        "ja": "利用者が設定したリマインダーを知らせるために使用します。許可しなくても、通知以外の機能は利用できます。",
+        "en": "Used to deliver reminders the user sets. Features other than notifications remain available if permission is declined."
+      }
+    }
+  ],
+  "thirdParties": [
+    {
+      "name": "Apple",
+      "purpose": {
+        "ja": "App Storeでの配信、アプリのダウンロード、クラッシュレポートなど、Appleが提供するサービスの範囲で情報が取り扱われることがあります。",
+        "en": "Information may be processed by Apple in connection with App Store distribution, downloads, crash reports, and related Apple services."
+      },
+      "privacyUrl": "https://www.apple.com/legal/privacy/"
+    }
+  ],
+  "retention": {
+    "ja": "端末内のメモと設定は、利用者がアプリ内で削除するか、アプリを削除するまで保存されます。開発者がサーバー上で個人情報を保持することはありません。",
+    "en": "Notes and settings on the device are kept until the user deletes them in the app or uninstalls the app. The developer does not retain personal information on a server."
+  },
+  "deletion": {
+    "ja": "端末内のデータは、アプリ内で削除するか、アプリをアンインストールすることで削除できます。開発者への問い合わせが必要な場合は、下記の連絡先までご連絡ください。",
+    "en": "On-device data can be deleted in the app or by uninstalling the app. If you need to contact the developer, use the details below."
+  },
+  "consentWithdrawal": {
+    "ja": "通知の許可は、iOSの「設定」アプリからいつでも変更できます。通知をオフにしても、メモの作成や閲覧は引き続き利用できます。",
+    "en": "Notification permission can be changed at any time in the iOS Settings app. Creating and viewing notes remains available if notifications are turned off."
+  },
+  "hasAccounts": false,
+  "accountDeletion": {
+    "ja": "本アプリはアカウント登録を必要としません。",
+    "en": "This app does not require an account."
+  },
+  "usesTracking": false,
+  "trackingNote": {
+    "ja": "本アプリは、他社のアプリやWebサイトを横断して利用者をトラッキングしません。広告SDKおよび解析SDKは使用していません。",
+    "en": "This app does not track users across other companies' apps or websites. It does not use advertising or analytics SDKs."
+  },
+  "children": {
+    "ja": "本アプリは、13歳未満の子どもから故意に個人情報を収集しません。",
+    "en": "This app does not knowingly collect personal information from children under 13."
+  },
+  "internationalTransfer": {
+    "ja": "開発者が利用者の個人情報を国外のサーバーへ送信することはありません。Appleが情報を取り扱う場合、Appleのプライバシーポリシーが適用されます。",
+    "en": "The developer does not transfer personal information to servers outside the user's country. If Apple processes information, Apple's privacy policy applies."
+  },
+  "security": {
+    "ja": "端末内のデータは、iOSが提供する標準的な保護のもとで保存されます。",
+    "en": "On-device data is stored under the standard protections provided by iOS."
+  },
+  "changes": {
+    "ja": "本ポリシーを変更する場合は、このページで改定日とともに公開します。重要な変更があるときは、必要に応じてアプリ内でもお知らせします。",
+    "en": "If this policy changes, the revised version will be posted on this page with the updated date. Material changes may also be announced in the app when appropriate."
+  }
+}

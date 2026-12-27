@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ページが見つかりません</title>
+    <meta name="description" content="指定されたプライバシーポリシーは見つかりませんでした。" />
+    <meta name="robots" content="index,follow" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <noscript>
+      <style>
+        [data-lang-block][hidden] { display: block !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">本文へ移動 / Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./">Privacy Policy</a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-switch="ja" aria-pressed="true">日本語</button>
+          <button type="button" data-lang-switch="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </header>
+    <main class="paper wrap" id="content">
+      <div data-lang-block="ja">
+        <h1>ページが見つかりません</h1>
+        <p>指定されたプライバシーポリシーは見つかりませんでした。<a href="./">一覧へ戻る</a></p>
+      </div>
+      <div data-lang-block="en" hidden>
+        <h1>Page not found</h1>
+        <p>The requested privacy policy could not be found. <a href="./">Back to the list</a></p>
+      </div>
+    </main>
+    <footer class="site-footer wrap">
+      <p data-lang-block="ja">このページは App Store 提出用のプライバシーポリシーです。</p>
+      <p data-lang-block="en" hidden>This page is a privacy policy for App Store submission.</p>
+    </footer>
+    <script src="./js/policy.js"></script>
+  </body>
+</html>
