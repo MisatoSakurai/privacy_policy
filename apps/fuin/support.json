@@ -1,0 +1,214 @@
+{
+  "slug": "fuin",
+  "published": true,
+  "appName": {
+    "ja": "FUIN",
+    "en": "FUIN"
+  },
+  "developerName": {
+    "ja": "櫻井美里",
+    "en": "Misato Sakurai"
+  },
+  "contactEmail": "sakurai.app.dev@gmail.com",
+  "lastUpdated": "2026-12-27",
+  "summary": {
+    "ja": "FUIN アプリのサポートページ",
+    "en": "Support page for the FUIN app"
+  },
+  "intro": {
+    "ja": [
+      "FUIN（以下「本アプリ」）は、映画・ドラマ・CMなどの撮影で、チャット画面や通話画面を端末に表示するためのモックアプリです。実際のメッセージ送受信や通話は行いません。",
+      "使い方、不具合、ご意見、機能のご要望は、下記の連絡先までご連絡ください。"
+    ],
+    "en": [
+      "FUIN (\"the app\") is a mock app used on film, drama, and commercial shoots to display chat and call screens on a device. It does not send or receive real messages or place real calls.",
+      "For help using the app, bug reports, feedback, or feature requests, please use the contact details below."
+    ]
+  },
+  "sections": {
+    "ja": [
+      {
+        "id": "contact",
+        "title": "1. お問い合わせ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "本アプリに関するご質問、不具合のご報告、ご意見、機能のご要望は、次までご連絡ください。"
+          },
+          {
+            "type": "contact",
+            "name": {
+              "ja": "櫻井美里",
+              "en": "Misato Sakurai"
+            },
+            "email": "sakurai.app.dev@gmail.com"
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "2. よくある質問",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Q. 本アプリで実際にメッセージを送受信できますか？"
+          },
+          {
+            "type": "p",
+            "text": "A. できません。本アプリは撮影用にチャット画面や通話画面を表示するためのモックアプリです。実際のメッセージ送受信や通話は行いません。"
+          },
+          {
+            "type": "p",
+            "text": "Q. 入力したトーク内容や設定はどこに保存されますか？"
+          },
+          {
+            "type": "p",
+            "text": "A. トーク内容、画像、読み込んだ素材、設定は、お使いの端末内にのみ保存されます。開発者のサーバーへ送信されることはありません。"
+          },
+          {
+            "type": "p",
+            "text": "Q. 通知が届かない場合はどうすればよいですか？"
+          },
+          {
+            "type": "p",
+            "text": "A. 通知は、自動リプレイで相手からメッセージが届いたように見せるために使います。iOS の「設定」から本アプリの通知が許可されているかご確認ください。許可しなくても、通知以外の機能は利用できます。"
+          },
+          {
+            "type": "p",
+            "text": "Q. トーク画面を写真アプリに保存できない場合はどうすればよいですか？"
+          },
+          {
+            "type": "p",
+            "text": "A. 「スクショを保存」を使うには、写真への追加が許可されている必要があります。iOS の「設定」から許可をご確認ください。写真ライブラリ全体の読み取りは行いません。"
+          },
+          {
+            "type": "p",
+            "text": "Q. アプリを削除したあと、保存した画像は残りますか？"
+          },
+          {
+            "type": "p",
+            "text": "A. 本アプリを削除すると、端末内のアプリデータは削除されます。「スクショを保存」で写真アプリに保存した画像は、写真アプリに残ります。不要な場合は、写真アプリから削除してください。"
+          },
+          {
+            "type": "p",
+            "text": "Q. アカウント登録は必要ですか？"
+          },
+          {
+            "type": "p",
+            "text": "A. 必要ありません。本アプリはアカウント登録やログインなしで利用できます。"
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "3. プライバシーポリシー",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "本アプリにおける情報の取扱いは、プライバシーポリシーをご確認ください。"
+          },
+          {
+            "type": "link",
+            "href": "../",
+            "text": {
+              "ja": "FUIN のプライバシーポリシー",
+              "en": "FUIN Privacy Policy"
+            }
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "contact",
+        "title": "1. Contact",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "For questions about the app, bug reports, feedback, or feature requests, please contact:"
+          },
+          {
+            "type": "contact",
+            "name": {
+              "ja": "櫻井美里",
+              "en": "Misato Sakurai"
+            },
+            "email": "sakurai.app.dev@gmail.com"
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "2. FAQ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Q. Can I send or receive real messages in this app?"
+          },
+          {
+            "type": "p",
+            "text": "A. No. The app is a mock app for displaying chat and call screens during filming. It does not send or receive real messages or place real calls."
+          },
+          {
+            "type": "p",
+            "text": "Q. Where are chat content and settings stored?"
+          },
+          {
+            "type": "p",
+            "text": "A. Chat content, images, imported materials, and settings are stored only on your device. They are not sent to the developer's servers."
+          },
+          {
+            "type": "p",
+            "text": "Q. What should I do if notifications do not arrive?"
+          },
+          {
+            "type": "p",
+            "text": "A. Notifications are used during automatic replay to make it appear that a message has arrived. Check that notifications for the app are allowed in iOS Settings. Features other than notifications remain available if permission is declined."
+          },
+          {
+            "type": "p",
+            "text": "Q. What should I do if I cannot save a chat screen to Photos?"
+          },
+          {
+            "type": "p",
+            "text": "A. \"Save screenshot\" requires permission to add photos. Check that permission in iOS Settings. The app does not read your entire photo library."
+          },
+          {
+            "type": "p",
+            "text": "Q. Do saved images remain after I delete the app?"
+          },
+          {
+            "type": "p",
+            "text": "A. Deleting the app deletes the app data stored on the device. Images saved to the Photos app with \"Save screenshot\" remain in Photos. Delete them from the Photos app if they are no longer needed."
+          },
+          {
+            "type": "p",
+            "text": "Q. Do I need to create an account?"
+          },
+          {
+            "type": "p",
+            "text": "A. No. The app can be used without account registration or login."
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "3. Privacy Policy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Please see the privacy policy for how the app handles information."
+          },
+          {
+            "type": "link",
+            "href": "../",
+            "text": {
+              "ja": "FUIN のプライバシーポリシー",
+              "en": "FUIN Privacy Policy"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

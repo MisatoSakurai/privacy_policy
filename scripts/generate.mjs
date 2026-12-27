@@ -35,13 +35,13 @@ function formatDate(iso, lang) {
   return `${year}年${month}月${day}日`;
 }
 
-function required(policy, field) {
-  if (policy[field] == null || policy[field] === "") {
-    throw new Error(`${policy.slug ?? "unknown"}: missing "${field}"`);
+function required(record, field, label = record.slug ?? "unknown") {
+  if (record[field] == null || record[field] === "") {
+    throw new Error(`${label}: missing "${field}"`);
   }
 }
 
-function validate(policy) {
+function validatePolicy(policy) {
   required(policy, "slug");
   required(policy, "appName");
   required(policy, "developerName");
@@ -53,7 +53,24 @@ function validate(policy) {
   }
 }
 
-function pageShell({ lang, title, description, cssHref, jsHref, homeHref, body }) {
+function validateSupport(support, folderName) {
+  if (support.slug && support.slug !== folderName) {
+    throw new Error(`${folderName}: support.json slug must match the folder name`);
+  }
+}
+
+function pageShell({
+  lang,
+  title,
+  description,
+  cssHref,
+  jsHref,
+  homeHref,
+  body,
+  brand = "Apps",
+  footerJa = "このサイトは App Store 提出用のプライバシーポリシーとサポートページです。",
+  footerEn = "This site provides privacy policies and support pages for App Store submission.",
+}) {
   return `<!DOCTYPE html>
 <html lang="${lang}">
   <head>
@@ -72,7 +89,7 @@ function pageShell({ lang, title, description, cssHref, jsHref, homeHref, body }
   <body>
     <a class="skip-link" href="#content">本文へ移動 / Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="${homeHref}">Privacy Policy</a>
+      <a class="brand" href="${homeHref}">${escapeHtml(brand)}</a>
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-switch="ja" aria-pressed="true">日本語</button>
@@ -82,8 +99,8 @@ function pageShell({ lang, title, description, cssHref, jsHref, homeHref, body }
     </header>
     ${body}
     <footer class="site-footer wrap">
-      <p data-lang-block="ja">このページは App Store 提出用のプライバシーポリシーです。</p>
-      <p data-lang-block="en" hidden>This page is a privacy policy for App Store submission.</p>
+      <p data-lang-block="ja">${escapeHtml(footerJa)}</p>
+      <p data-lang-block="en" hidden>${escapeHtml(footerEn)}</p>
     </footer>
     <script src="${jsHref}"></script>
   </body>
@@ -190,20 +207,36 @@ function renderBlocks(blocks, lang) {
     </div>`;
       }
 
+      if (block.type === "link") {
+        return `<p><a href="${escapeHtml(block.href)}">${escapeHtml(text(block.text, lang) || block.text || block.href)}</a></p>`;
+      }
+
       return `<p>${escapeHtml(text(block.text, lang) || block.text || "")}</p>`;
     })
     .join("\n    ");
 }
 
-function renderCustomPolicyBody(policy, lang) {
-  const appName = text(policy.appName, lang);
-  const sections = policy.sections?.[lang] ?? policy.sections?.ja ?? [];
-  const intro = policy.intro?.[lang] ?? policy.intro?.ja ?? [];
+function renderPageNav(policy, lang, current) {
+  const privacyLabel = lang === "en" ? "Privacy Policy" : "プライバシーポリシー";
+  const supportLabel = lang === "en" ? "Support" : "サポート";
+  const privacyHref = current === "privacy" ? "./" : "../";
+  const supportHref = current === "support" ? "./" : "./support/";
+
+  return `<nav class="page-nav" aria-label="${lang === "en" ? "App pages" : "アプリのページ"}">
+      <a href="${privacyHref}"${current === "privacy" ? ' aria-current="page"' : ""}>${privacyLabel}</a>
+      <a href="${supportHref}"${current === "support" ? ' aria-current="page"' : ""}>${supportLabel}</a>
+    </nav>`;
+}
+
+function renderCustomDocumentBody(record, lang, { title, updatedLabel, current, policy }) {
+  const appName = text(record.appName ?? policy.appName, lang);
+  const sections = record.sections?.[lang] ?? record.sections?.ja ?? [];
+  const intro = record.intro?.[lang] ?? record.intro?.ja ?? [];
   const tocLabel = lang === "en" ? "Contents" : "目次";
-  const title = lang === "en" ? "Privacy Policy" : "プライバシーポリシー";
-  const updatedLabel = lang === "en" ? "Effective date / Last updated" : "制定日・最終更新";
+  const updated = record.lastUpdated ?? policy.lastUpdated;
 
   return `<article class="paper wrap" data-lang-block="${lang}"${lang === "en" ? " hidden" : ""}>
+    ${renderPageNav(policy, lang, current)}
     <h1>${escapeHtml(title)}</h1>
     <p class="app-name">${escapeHtml(appName)}</p>
     ${intro.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("\n    ")}
@@ -224,8 +257,17 @@ function renderCustomPolicyBody(policy, lang) {
     ${renderBlocks(section.blocks, lang)}`
       )
       .join("\n\n    ")}
-    <p class="updated">${escapeHtml(updatedLabel)}: ${escapeHtml(formatDate(policy.lastUpdated, lang))}</p>
+    <p class="updated">${escapeHtml(updatedLabel)}: ${escapeHtml(formatDate(updated, lang))}</p>
   </article>`;
+}
+
+function renderCustomPolicyBody(policy, lang) {
+  return renderCustomDocumentBody(policy, lang, {
+    title: lang === "en" ? "Privacy Policy" : "プライバシーポリシー",
+    updatedLabel: lang === "en" ? "Effective date / Last updated" : "制定日・最終更新",
+    current: "privacy",
+    policy,
+  });
 }
 
 function renderPolicyBody(policy, lang) {
@@ -318,6 +360,7 @@ function renderPolicyBody(policy, lang) {
   ];
 
   return `<article class="paper wrap" data-lang-block="${lang}"${lang === "en" ? " hidden" : ""}>
+    ${renderPageNav(policy, lang, "privacy")}
     <p class="eyebrow">${escapeHtml(copy.eyebrow)}</p>
     <h1>${escapeHtml(copy.title)}</h1>
     <p class="meta">
@@ -383,17 +426,122 @@ function renderPolicyBody(policy, lang) {
   </article>`;
 }
 
+function defaultSupport(policy) {
+  const appJa = text(policy.appName, "ja");
+  const appEn = text(policy.appName, "en");
+  const developerJa = text(policy.developerName, "ja");
+  const developerEn = text(policy.developerName, "en");
+
+  return {
+    slug: policy.slug,
+    published: policy.published,
+    appName: policy.appName,
+    developerName: policy.developerName,
+    contactEmail: policy.contactEmail,
+    lastUpdated: policy.lastUpdated,
+    summary: {
+      ja: `${appJa} のサポートページ`,
+      en: `Support page for ${appEn}`,
+    },
+    intro: {
+      ja: [
+        `${appJa} の使い方、不具合、ご意見、機能のご要望は、下記の連絡先までご連絡ください。`,
+      ],
+      en: [
+        `For help using ${appEn}, bug reports, feedback, or feature requests, please use the contact details below.`,
+      ],
+    },
+    sections: {
+      ja: [
+        {
+          id: "contact",
+          title: "1. お問い合わせ",
+          blocks: [
+            {
+              type: "p",
+              text: "アプリに関するご質問、不具合のご報告、ご意見は、次までご連絡ください。",
+            },
+            {
+              type: "contact",
+              name: { ja: developerJa, en: developerEn },
+              email: policy.contactEmail,
+            },
+          ],
+        },
+        {
+          id: "privacy",
+          title: "2. プライバシーポリシー",
+          blocks: [
+            {
+              type: "link",
+              href: "../",
+              text: { ja: `${appJa} のプライバシーポリシー`, en: `${appEn} Privacy Policy` },
+            },
+          ],
+        },
+      ],
+      en: [
+        {
+          id: "contact",
+          title: "1. Contact",
+          blocks: [
+            {
+              type: "p",
+              text: "For questions about the app, bug reports, or feedback, please contact:",
+            },
+            {
+              type: "contact",
+              name: { ja: developerJa, en: developerEn },
+              email: policy.contactEmail,
+            },
+          ],
+        },
+        {
+          id: "privacy",
+          title: "2. Privacy Policy",
+          blocks: [
+            {
+              type: "link",
+              href: "../",
+              text: { ja: `${appJa} のプライバシーポリシー`, en: `${appEn} Privacy Policy` },
+            },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+function renderSupportBody(policy, support, lang) {
+  const record = {
+    ...support,
+    appName: support.appName ?? policy.appName,
+    lastUpdated: support.lastUpdated ?? policy.lastUpdated,
+  };
+
+  return renderCustomDocumentBody(record, lang, {
+    title: lang === "en" ? "Support" : "サポート",
+    updatedLabel: lang === "en" ? "Last updated" : "最終更新",
+    current: "support",
+    policy,
+  });
+}
+
 function renderIndex(apps) {
   const published = apps.filter((app) => app.published);
   const cardsFor = (lang) =>
     published
       .map((app) => {
-        return `<li>
-        <a class="app-card" href="./apps/${escapeHtml(app.slug)}/">
+        const privacyLabel = lang === "en" ? "Privacy Policy" : "プライバシーポリシー";
+        const supportLabel = lang === "en" ? "Support" : "サポート";
+        return `<li class="app-card">
           <strong>${escapeHtml(text(app.appName, lang))}</strong>
           <span class="muted">${escapeHtml(app.slug)}</span>
-        </a>
-      </li>`;
+          <div class="app-links">
+            <a href="./apps/${escapeHtml(app.slug)}/">${privacyLabel}</a>
+            <a href="./apps/${escapeHtml(app.slug)}/support/">${supportLabel}</a>
+          </div>
+        </li>`;
       })
       .join("\n");
 
@@ -401,22 +549,22 @@ function renderIndex(apps) {
     <main class="paper wrap" id="content">
       <div data-lang-block="ja">
         <p class="eyebrow">App Store</p>
-        <h1>アプリのプライバシーポリシー</h1>
-        <p class="lead">各アプリのプライバシーポリシーです。App Store およびアプリ内から、該当するページをご覧ください。</p>
-        <ul class="app-list">${cardsFor("ja") || "<li>公開中のポリシーはまだありません。</li>"}</ul>
+        <h1>アプリのプライバシーポリシーとサポート</h1>
+        <p class="lead">各アプリのプライバシーポリシーとサポートページです。App Store およびアプリ内から、該当するページをご覧ください。</p>
+        <ul class="app-list">${cardsFor("ja") || "<li>公開中のページはまだありません。</li>"}</ul>
       </div>
       <div data-lang-block="en" hidden>
         <p class="eyebrow">App Store</p>
-        <h1>App privacy policies</h1>
-        <p class="lead">Privacy policies for each app. Open the matching page from the App Store listing or from within the app.</p>
-        <ul class="app-list">${cardsFor("en") || "<li>No published policies yet.</li>"}</ul>
+        <h1>App privacy policies and support</h1>
+        <p class="lead">Privacy policies and support pages for each app. Open the matching page from the App Store listing or from within the app.</p>
+        <ul class="app-list">${cardsFor("en") || "<li>No published pages yet.</li>"}</ul>
       </div>
     </main>`;
 
   return pageShell({
     lang: "ja",
-    title: "プライバシーポリシー一覧",
-    description: "App Store 提出用プライバシーポリシーの一覧",
+    title: "プライバシーポリシーとサポート",
+    description: "App Store 提出用プライバシーポリシーとサポートページの一覧",
     cssHref: "./css/styles.css",
     jsHref: "./js/policy.js",
     homeHref: "./",
@@ -442,25 +590,48 @@ function renderAppPage(policy) {
     jsHref: "../../js/policy.js",
     homeHref: "../../",
     body,
+    footerJa: "このページは App Store 提出用のプライバシーポリシーです。",
+    footerEn: "This page is a privacy policy for App Store submission.",
   });
 }
 
-function renderUnpublishedPage() {
+function renderSupportPage(policy, support) {
+  const appName = text(support.appName ?? policy.appName, "ja");
+  const body = `
+    <main id="content">
+      ${renderSupportBody(policy, support, "ja")}
+      ${renderSupportBody(policy, support, "en")}
+    </main>`;
+
+  return pageShell({
+    lang: "ja",
+    title: `サポート - ${appName}`,
+    description: text(support.summary ?? policy.summary, "ja"),
+    cssHref: "../../../css/styles.css",
+    jsHref: "../../../js/policy.js",
+    homeHref: "../../../",
+    body,
+    footerJa: "このページは App Store 提出用のサポートページです。",
+    footerEn: "This page is a support page for App Store submission.",
+  });
+}
+
+function renderUnpublishedPage({ cssHref, jsHref, homeHref }) {
   return pageShell({
     lang: "ja",
     title: "ページが見つかりません",
-    description: "指定されたプライバシーポリシーは見つかりませんでした。",
-    cssHref: "../../css/styles.css",
-    jsHref: "../../js/policy.js",
-    homeHref: "../../",
+    description: "指定されたページは見つかりませんでした。",
+    cssHref,
+    jsHref,
+    homeHref,
     body: `<main class="paper wrap" id="content">
       <div data-lang-block="ja">
         <h1>ページが見つかりません</h1>
-        <p>指定されたプライバシーポリシーは見つかりませんでした。<a href="../../">一覧へ戻る</a></p>
+        <p>指定されたページは見つかりませんでした。<a href="${homeHref}">一覧へ戻る</a></p>
       </div>
       <div data-lang-block="en" hidden>
         <h1>Page not found</h1>
-        <p>The requested privacy policy could not be found. <a href="../../">Back to the list</a></p>
+        <p>The requested page could not be found. <a href="${homeHref}">Back to the list</a></p>
       </div>
     </main>`,
   }).replace(
@@ -473,21 +644,30 @@ function renderNotFound() {
   return pageShell({
     lang: "ja",
     title: "ページが見つかりません",
-    description: "指定されたプライバシーポリシーは見つかりませんでした。",
+    description: "指定されたページは見つかりませんでした。",
     cssHref: "./css/styles.css",
     jsHref: "./js/policy.js",
     homeHref: "./",
     body: `<main class="paper wrap" id="content">
       <div data-lang-block="ja">
         <h1>ページが見つかりません</h1>
-        <p>指定されたプライバシーポリシーは見つかりませんでした。<a href="./">一覧へ戻る</a></p>
+        <p>指定されたページは見つかりませんでした。<a href="./">一覧へ戻る</a></p>
       </div>
       <div data-lang-block="en" hidden>
         <h1>Page not found</h1>
-        <p>The requested privacy policy could not be found. <a href="./">Back to the list</a></p>
+        <p>The requested page could not be found. <a href="./">Back to the list</a></p>
       </div>
     </main>`,
   });
+}
+
+async function readJsonIfExists(file) {
+  try {
+    return JSON.parse(await readFile(file, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
 }
 
 async function loadApps() {
@@ -496,14 +676,24 @@ async function loadApps() {
 
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
-    const file = path.join(appsDir, entry.name, "policy.json");
-    const raw = await readFile(file, "utf8");
-    const policy = JSON.parse(raw);
-    validate(policy);
+    const dir = path.join(appsDir, entry.name);
+    const policy = JSON.parse(await readFile(path.join(dir, "policy.json"), "utf8"));
+    validatePolicy(policy);
     if (policy.slug !== entry.name) {
       throw new Error(`${entry.name}: slug must match the folder name`);
     }
-    apps.push(policy);
+
+    const customSupport = await readJsonIfExists(path.join(dir, "support.json"));
+    if (customSupport) {
+      validateSupport(customSupport, entry.name);
+    }
+
+    apps.push({
+      ...policy,
+      support: customSupport ?? defaultSupport(policy),
+      supportPublished:
+        policy.published && (customSupport?.published ?? true),
+    });
   }
 
   return apps.sort((a, b) => a.slug.localeCompare(b.slug));
@@ -517,15 +707,37 @@ async function main() {
 
   for (const app of apps) {
     const dir = path.join(appsDir, app.slug);
-    await mkdir(dir, { recursive: true });
+    const supportDir = path.join(dir, "support");
+    await mkdir(supportDir, { recursive: true });
+
     await writeFile(
       path.join(dir, "index.html"),
-      app.published ? renderAppPage(app) : renderUnpublishedPage()
+      app.published
+        ? renderAppPage(app)
+        : renderUnpublishedPage({
+            cssHref: "../../css/styles.css",
+            jsHref: "../../js/policy.js",
+            homeHref: "../../",
+          })
+    );
+
+    await writeFile(
+      path.join(supportDir, "index.html"),
+      app.supportPublished
+        ? renderSupportPage(app, app.support)
+        : renderUnpublishedPage({
+            cssHref: "../../../css/styles.css",
+            jsHref: "../../../js/policy.js",
+            homeHref: "../../../",
+          })
     );
   }
 
   const publishedCount = apps.filter((app) => app.published).length;
-  console.log(`Generated ${publishedCount} published app page(s).`);
+  const supportCount = apps.filter((app) => app.supportPublished).length;
+  console.log(
+    `Generated ${publishedCount} published privacy page(s) and ${supportCount} support page(s).`
+  );
 }
 
 main().catch((error) => {

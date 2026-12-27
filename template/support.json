@@ -1,0 +1,124 @@
+{
+  "slug": "your-app-slug",
+  "published": false,
+  "appName": {
+    "ja": "【アプリ名】",
+    "en": "[App Name]"
+  },
+  "developerName": {
+    "ja": "【開発者名または事業者名】",
+    "en": "[Developer or Company Name]"
+  },
+  "contactEmail": "support@example.com",
+  "lastUpdated": "2026-12-27",
+  "summary": {
+    "ja": "【アプリ名】のサポートページ",
+    "en": "Support page for [App Name]"
+  },
+  "intro": {
+    "ja": [
+      "【アプリ名】の使い方、不具合、ご意見、機能のご要望は、下記の連絡先までご連絡ください。"
+    ],
+    "en": [
+      "For help using [App Name], bug reports, feedback, or feature requests, please use the contact details below."
+    ]
+  },
+  "sections": {
+    "ja": [
+      {
+        "id": "contact",
+        "title": "1. お問い合わせ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "アプリに関するご質問、不具合のご報告、ご意見は、次までご連絡ください。"
+          },
+          {
+            "type": "contact",
+            "name": {
+              "ja": "【開発者名または事業者名】",
+              "en": "[Developer or Company Name]"
+            },
+            "email": "support@example.com"
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "2. よくある質問",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Q. 【よくある質問】"
+          },
+          {
+            "type": "p",
+            "text": "A. 【回答】"
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "3. プライバシーポリシー",
+        "blocks": [
+          {
+            "type": "link",
+            "href": "../",
+            "text": {
+              "ja": "【アプリ名】のプライバシーポリシー",
+              "en": "[App Name] Privacy Policy"
+            }
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "contact",
+        "title": "1. Contact",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "For questions about the app, bug reports, or feedback, please contact:"
+          },
+          {
+            "type": "contact",
+            "name": {
+              "ja": "【開発者名または事業者名】",
+              "en": "[Developer or Company Name]"
+            },
+            "email": "support@example.com"
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "2. FAQ",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Q. [Frequently asked question]"
+          },
+          {
+            "type": "p",
+            "text": "A. [Answer]"
+          }
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "3. Privacy Policy",
+        "blocks": [
+          {
+            "type": "link",
+            "href": "../",
+            "text": {
+              "ja": "【アプリ名】のプライバシーポリシー",
+              "en": "[App Name] Privacy Policy"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
